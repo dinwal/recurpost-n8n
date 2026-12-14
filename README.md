@@ -2,7 +2,7 @@
 
 This is an n8n community node for [RecurPost](https://recurpost.com) - the social media scheduling tool that helps you automate and recycle your content.
 
-Version 2 of the node uses **RecurPost API v2**: token login, encrypted ids, real HTTP error codes and every API module (27 resources, 302 operations).
+Version 2 of the node uses **RecurPost API v2**: token login, encrypted ids, real HTTP error codes and every API module (27 resources, 304 operations).
 
 ## Features
 
@@ -69,7 +69,7 @@ Pick a **Resource** (an API module) and an **Operation** (an endpoint). Required
 | Drafts | 4 | Delete Draft, Draft List, Save Draft, Schedule Draft |
 | History | 4 | Copy History Post to Library, History Data, History List, Unpublish Post |
 | Import | 5 | Fetch Older Posts, Import Accounts, Import Posts, Import To Library, Refresh Import |
-| Inbox | 28 | AI Review Summary, Inbox Accounts, Inbox AI Reply, Inbox Assign, Inbox Bookmark Add, Inbox Bookmark Remove, Inbox Comments, Inbox Conversation, Inbox Delete Comment, Inbox Item, Inbox Item Labels Add, Inbox Item Labels Remove, Inbox Item Labels Set, Inbox Label Create, Inbox Label Delete, Inbox Label List, Inbox Label Update, Inbox Like, Inbox List, Inbox Mark Reviewed, Inbox Mark Unreviewed, Inbox Reply Comment, Inbox Reply Message, Inbox Sync, Inbox Team Members, Inbox Unassign, Inbox Unlike, Save Inbox Item to Library |
+| Inbox | 30 | AI Review Summary, Inbox Accounts, Inbox AI Reply, Inbox Assign, Inbox Bookmark Add, Inbox Bookmark Remove, Inbox Comments, Inbox Conversation, Inbox Delete Comment, Inbox Hide Comment, Inbox Item, Inbox Item Labels Add, Inbox Item Labels Remove, Inbox Item Labels Set, Inbox Label Create, Inbox Label Delete, Inbox Label List, Inbox Label Update, Inbox Like, Inbox List, Inbox Mark Reviewed, Inbox Mark Unreviewed, Inbox Reply Comment, Inbox Reply Message, Inbox Sync, Inbox Team Members, Inbox Unassign, Inbox Unhide Comment, Inbox Unlike, Save Inbox Item to Library |
 | Libraries | 22 | Add Content, Content Variation Add, Content Variation Delete, Content Variation List, Content Variation Update, Get Many, Library Content, Library Content Copy, Library Content Delete, Library Content List, Library Content Move, Library Content Order Move, Library Content Order Shuffle, Library Content Search, Library Create, Library Delete, Library Details, Library Duplicate, Library Pause, Library Resume, Library Update, Update Library Content |
 | Library Tools | 22 | Expired Content Delete, Expired Content Expire, Expired Content List, Expired Content Restore, Library Bulk Edit Append, Library Bulk Edit Count, Library Bulk Edit Replace, Library Comments Add, Library Comments List, Library Comments Mark, Library Drafts Delete, Library Drafts Get, Library Drafts List, Library Drafts Publish, Library Drafts Update, Library Pointers List, Library Pointers Reset, Library Pointers Set, Library Share Create, Library Share Get, Library Share Invite, Library Share Reset |
 | Media | 1 | Media List |
