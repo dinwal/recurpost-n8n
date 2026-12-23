@@ -34,7 +34,6 @@ const PLATFORM_MESSAGE_MAP: Record<string, string> = {
   thMessage: 'th_message',
   tkMessage: 'tk_message',
   twMessage: 'tw_message',
-  ytMessage: 'yt_message',
 };
 
 const FACEBOOK_MAP: Record<string, string> = {
@@ -68,13 +67,6 @@ const GMB_MAP: Record<string, string> = {
   gbpRedeemOfferLink: 'gbp_redeem_offer_link',
 };
 
-const YOUTUBE_MAP: Record<string, string> = {
-  ytCategory: 'yt_category',
-  ytThumb: 'yt_thumb',
-  ytTitle: 'yt_title',
-  ytUserTags: 'yt_user_tags',
-};
-
 const TIKTOK_MAP: Record<string, string> = {
   tkPrivacyStatus: 'tk_privacy_status',
 };
@@ -86,7 +78,6 @@ const STRING_COLLECTION_MAPS: Array<[string, Record<string, string>]> = [
   ['linkedinOptions', LINKEDIN_MAP],
   ['pinterestOptions', PINTEREST_MAP],
   ['gmbOptions', GMB_MAP],
-  ['youtubeOptions', YOUTUBE_MAP],
   ['tiktokOptions', TIKTOK_MAP],
 ];
 
@@ -98,9 +89,7 @@ const CUSTOMIZATION_PARAMS = [
   'first_comment',
   'host_images_on_recurpost',
   ...STRING_COLLECTION_MAPS.flatMap(([, map]) => Object.values(map)),
-  'yt_privacy_status',
   'in_reel_share_in_feed',
-  'yt_video_made_for_kids',
   'tk_allow_comments',
   'tk_allow_duet',
   'tk_allow_stitches',
@@ -174,15 +163,6 @@ export function buildCustomizationBody(
   const instagramOptions = collection(ctx, 'instagramOptions', itemIndex);
   if (instagramOptions.inReelShareInFeed === false) {
     body.in_reel_share_in_feed = 'no';
-  }
-
-  const youtubeOptions = collection(ctx, 'youtubeOptions', itemIndex);
-  if (youtubeOptions.ytPrivacyStatus) {
-    // The field keeps its old option values (Public, Private, Unlisted); v2 takes lower case.
-    body.yt_privacy_status = String(youtubeOptions.ytPrivacyStatus).toLowerCase();
-  }
-  if (youtubeOptions.ytVideoMadeForKids === true) {
-    body.yt_video_made_for_kids = 'yes';
   }
 
   const tiktokOptions = collection(ctx, 'tiktokOptions', itemIndex);
