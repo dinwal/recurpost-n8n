@@ -2,14 +2,14 @@
 
 This is an n8n community node for [RecurPost](https://recurpost.com) - the social media scheduling tool that helps you automate and recycle your content.
 
-Version 2 of the node uses **RecurPost API v2**: token login, encrypted ids, real HTTP error codes and every API module (27 resources, 302 operations).
+Version 2 of the node uses **RecurPost API v2**: token login, encrypted ids, real HTTP error codes and every API module (27 resources, 301 operations).
 
 ## Features
 
 - **Every RecurPost API v2 endpoint** - one resource per API module and one operation per endpoint, built from the RecurPost API docs
 - **Schedule Posts** - Post to one or more social media accounts instantly or at a scheduled time
 - **Multiple Images** - Attach several images to a single post or library item (carousel/gallery)
-- **Per-Platform Customization** - Override the message and set platform-specific options for Facebook, Instagram, LinkedIn, Pinterest, Google Business, YouTube, TikTok, Threads, Bluesky and X
+- **Per-Platform Customization** - Override the message and set platform-specific options for Facebook, Instagram, LinkedIn, Pinterest, Google Business, TikTok, Threads, Bluesky and X
 - **Libraries, queue, schedules, inbox, reports, feeds, approvals, workflow board and more** - see the resource list below
 - **Workspaces** - Scope any operation to a workspace you own or that is shared with you; the account, library and other dropdowns follow the chosen workspace
 - **Dropdowns** - Pick workspaces, social accounts, libraries, post labels, RSS feeds, AI templates, custom reports, custom fields and URL shorteners from lists
@@ -80,7 +80,7 @@ Pick a **Resource** (an API module) and an **Operation** (an endpoint). Required
 | RSS Feeds | 12 | Create Feed, Feed Delete, Feed Item Approve, Feed Item Approve All, Feed Item Reject, Feed Item Reject All, Feed Items, Feed List, Feed Pause, Feed Resume, Refresh Feed, Update Feed |
 | Schedules | 8 | Create Schedule, Delete Schedule, Schedule Calendar, Schedule Copy, Schedule List, Schedule Move Slot, Schedule Remaining, Update Schedule |
 | Shared Calendars | 11 | Shared Calendar Clients, Shared Calendar Comments Add, Shared Calendar Comments List, Shared Calendar Comments Mark, Shared Calendar Create, Shared Calendar Delete, Shared Calendar Get, Shared Calendar Invite Client, Shared Calendar Link, Shared Calendar Remove Client, Shared Calendar Update |
-| Social Accounts | 15 | Click Tracking, Facebook Backgrounds, Get Connection URLs, Get History, Get Many, Instagram Audio Search, Instagram Products, Mention Search, Share Connect Link, Social Account Details, Social Account Remove, Social Account Rename, Social Account Status, TikTok Options, YouTube Options |
+| Social Accounts | 14 | Click Tracking, Facebook Backgrounds, Get Connection URLs, Get History, Get Many, Instagram Audio Search, Instagram Products, Mention Search, Share Connect Link, Social Account Details, Social Account Remove, Social Account Rename, Social Account Status, TikTok Options |
 | Team Roles | 8 | Role Create, Role Delete, Role Duplicate, Role Permissions, Role Rename, Role Set Notification, Role Set Permissions, Roles |
 | Workflow Board | 17 | Workflow Board, Workflow Card, Workflow Card Advance, Workflow Card Comment, Workflow Card Convert, Workflow Card Delete, Workflow Card Move, Workflow Card Reassign, Workflow Card Request Changes, Workflow Client Approve, Workflow Client Comment, Workflow Client Reject, Workflow Idea Create, Workflow Idea Edit, Workflow Post Create, Workflow Post Edit, Workflow Urgent |
 | Workflow Settings | 6 | Workflow Settings Create, Workflow Settings Get, Workflow Settings Ideas, Workflow Settings Update, Workflow Stage Delete, Workflow Stage Save |
@@ -93,16 +93,15 @@ Creates one post on all selected social accounts, published now or at **Schedule
 **Media & General Options:** image URLs (add several for a carousel), video URL, link URL, first comment, host images on RecurPost.
 
 **Per-Platform Options** (also on Library > Add Content):
-- **Per-Platform Message Overrides** - a custom message for any of the 10 supported networks
+- **Per-Platform Message Overrides** - a custom message for any of the 9 supported networks
 - **Facebook** - post type (feed/reel/story), first comment
 - **Instagram** - post type, share reel to feed, first comment
 - **LinkedIn** - document URL + title (document carousel), first comment
 - **Pinterest** - pin title
 - **Google Business** - CTA + URL, offer title/dates/coupon/terms/redeem link
-- **YouTube** - title, category, privacy, tags, thumbnail, made-for-kids
 - **TikTok** - privacy, allow comments/duet/stitches, branded content flags
 
-Every other `post_content` parameter (alt text, per-network media, X threads, Instagram location, tags, collaborators and audio, YouTube playlists, AI labels and more) is under **Additional Fields**.
+Every other `post_content` parameter (alt text, per-network media, X threads, Instagram location, tags, collaborators and audio, AI labels and more) is under **Additional Fields**.
 
 ### Library > Add Content (hand-built)
 
@@ -111,6 +110,15 @@ The same media and per-platform options, plus Go Live Date, Stop Recurring Date 
 ### Authentication > Log In
 
 Logs in with the credential and returns the account (`user_info`) and the token expiry. The token itself is never output.
+
+## YouTube
+
+YouTube is not available through the RecurPost API, so the node has no YouTube fields. A step that still selects a YouTube channel fails with `youtube_not_available`: remove the channel from the node and use the RecurPost app for YouTube. A **Social Account > YouTube Options** step has to be deleted.
+
+The same error comes back when a step
+
+- adds or changes content in a library that has a time slot on a YouTube channel: use another library, or remove the YouTube time slots in the RecurPost app
+- changes the content of a post that is also on YouTube, or changes a draft or workflow card that includes a YouTube channel: make the change in the RecurPost app
 
 ## Upgrading from 1.x
 

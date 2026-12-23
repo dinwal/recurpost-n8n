@@ -50,8 +50,8 @@ describe('node description: every resource and operation comes from the catalog'
       }
     }
     expect(covered).toEqual(endpointIds);
-    // 301 endpoints, plus history_data offered both as Social Account > Get History and in History.
-    expect(operationCount).toBe(302);
+    // 300 endpoints, plus history_data offered both as Social Account > Get History and in History.
+    expect(operationCount).toBe(301);
   });
 
   it('keeps the v1 operations, their values and their default operations', () => {
@@ -89,7 +89,7 @@ describe('node description: every resource and operation comes from the catalog'
     for (const name of [
       'scheduleDateTime', 'libraryContent', 'imageUrls', 'mediaOptions', 'libraryScheduleOptions',
       'platformMessages', 'facebookOptions', 'instagramOptions', 'linkedinOptions', 'pinterestOptions',
-      'gmbOptions', 'youtubeOptions', 'tiktokOptions', 'aiPrompt', 'aiOptions', 'imagePrompt',
+      'gmbOptions', 'tiktokOptions', 'aiPrompt', 'aiOptions', 'imagePrompt',
       'historyAccountId', 'historyOptions', 'workspaceId',
     ]) {
       expect(byName(name), name).toBeDefined();
@@ -143,7 +143,7 @@ describe('node description: every resource and operation comes from the catalog'
       (p) => p.name === 'additionalFields' && p.displayOptions?.show?.operation?.[0] === 'schedule',
     )!;
     const names = (extra.options as INodeProperties[]).map((o) => o.name);
-    expect(names).toEqual(expect.arrayContaining(['alt_text', 'twitter_thread', 'fb_image_url', 'yt_playlists']));
+    expect(names).toEqual(expect.arrayContaining(['alt_text', 'twitter_thread', 'fb_image_url', 'tk_thumb']));
     expect(names).not.toContain('message');
     expect(names).not.toContain('image_url');
     expect(names).not.toContain('fb_post_type');
@@ -163,8 +163,9 @@ describe('preserved v1 operations build v2 requests', () => {
         scheduleDateTime: '2026-12-01T09:05:00',
         imageUrls: ['https://img.test/a.jpg', ' ', 'https://img.test/b.jpg'],
         mediaOptions: { hostImagesOnRecurpost: false, firstComment: 'First!' },
-        platformMessages: { fbMessage: 'FB version' },
+        platformMessages: { fbMessage: 'FB version', ytMessage: 'YT version' },
         instagramOptions: { inReelShareInFeed: false, inPostType: 'reel' },
+        // Left in workflows saved before YouTube was removed: never sent
         youtubeOptions: { ytPrivacyStatus: 'Unlisted', ytVideoMadeForKids: true },
         tiktokOptions: { tkAllowComments: false, tkPromoteOwnBrand: true },
         additionalFields: { alt_text: 'One, Two', tw_made_with_ai: 1 },
@@ -192,8 +193,6 @@ describe('preserved v1 operations build v2 requests', () => {
       fb_message: 'FB version',
       in_post_type: 'reel',
       in_reel_share_in_feed: 'no',
-      yt_privacy_status: 'unlisted',
-      yt_video_made_for_kids: 'yes',
       tk_allow_comments: 'no',
       tk_promote_own_brand: 1,
       alt_text: ['One', 'Two'],
