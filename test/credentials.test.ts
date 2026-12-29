@@ -253,6 +253,13 @@ describe('error mapping', () => {
     expect(error.context.itemIndex).toBe(2);
   });
 
+  it('shows the YouTube text alone and keeps its code in the description', () => {
+    const text = 'YouTube’s terms don’t allow us to share YouTube report data through the API or MCP.';
+    const error = toNodeApiError(node, httpError(403, { status: 403, error: text, code: 'youtube_not_available' }));
+    expect(error.message).toBe(text);
+    expect(error.description).toBe('HTTP 403, code youtube_not_available');
+  });
+
   it('keeps errors that are not API answers', () => {
     const generic = toNodeApiError(node, new Error('socket hang up'));
     expect(generic).toBeInstanceOf(NodeApiError);

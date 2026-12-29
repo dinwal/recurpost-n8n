@@ -113,7 +113,7 @@ Logs in with the credential and returns the account (`user_info`) and the token 
 
 ## YouTube
 
-YouTube is not available through the RecurPost API, so the node has no YouTube fields. A step that still selects a YouTube channel fails with `youtube_not_available`: remove the channel from the node and use the RecurPost app for YouTube. A **Social Account > YouTube Options** step has to be deleted.
+YouTube is not available through the RecurPost API, so the node has no YouTube fields. A step that still selects a YouTube channel fails with a message that says why and where to do it in RecurPost (posting, reports or inbox; code `youtube_not_available`): remove the channel from the node and use the RecurPost app for YouTube. A **Social Account > YouTube Options** step has to be deleted.
 
 The same error comes back when a step
 
