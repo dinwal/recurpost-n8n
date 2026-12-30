@@ -63,7 +63,6 @@ const PROPER_WORDS = new Set([
   'Threads',
   'TikTok',
   'X',
-  'YouTube',
 ]);
 
 // "Library Content List" -> "Library content list", keeping acronyms and network names.
