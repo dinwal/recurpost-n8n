@@ -123,9 +123,10 @@ export function extractApiError(error: unknown): RecurPostApiErrorInfo | undefin
 }
 
 // One readable line: the API's error message, its code and, on a 429, when to retry.
+// The YouTube text is written for the user, so it stands alone; its code is in the description.
 export function formatApiErrorMessage(info: RecurPostApiErrorInfo): string {
   let message = info.error || 'RecurPost API error';
-  if (info.code) {
+  if (info.code && info.code !== 'youtube_not_available') {
     message += ` (code: ${info.code})`;
   }
   if (info.retryAfter) {
