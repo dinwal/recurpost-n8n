@@ -141,11 +141,19 @@ describe('checked-in catalog.json', () => {
   it('covers every module and endpoint of API v2', () => {
     expect(catalog.modules).toHaveLength(27);
     const endpoints = catalog.modules.flatMap((m) => m.endpoints);
-    expect(endpoints).toHaveLength(301);
-    expect(new Set(endpoints.map((e) => e.id)).size).toBe(301);
+    expect(endpoints).toHaveLength(300);
+    expect(new Set(endpoints.map((e) => e.id)).size).toBe(300);
     for (const id of ['user_login', 'post_content', 'workspace_list', 'social_account_list', 'library_list', 'queue_list']) {
       expect(endpoints.some((e) => e.id === id)).toBe(true);
     }
+  });
+
+  it('offers nothing for YouTube, which the API does not serve', () => {
+    const endpoints = catalog.modules.flatMap((m) => m.endpoints);
+    const names = endpoints.flatMap((e) => [e.id, ...e.params.map((p) => p.name)]);
+    expect(names.filter((name) => /youtube|(^|[._])yt([._]|$)/.test(name))).toEqual([]);
+    const enums = endpoints.flatMap((e) => e.params.flatMap((p) => (p.enum ?? []) as unknown[]));
+    expect(enums).not.toContain('youtube');
   });
 
   it('has plain text without HTML or em / en dashes', () => {

@@ -157,7 +157,6 @@ const NETWORK_PREFIXES: Record<string, string> = {
   th: 'Threads',
   tk: 'TikTok',
   tw: 'X',
-  yt: 'YouTube',
 };
 
 export function humanize(name: string): string {
