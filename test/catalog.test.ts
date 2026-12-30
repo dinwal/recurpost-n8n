@@ -141,8 +141,8 @@ describe('checked-in catalog.json', () => {
   it('covers every module and endpoint of API v2', () => {
     expect(catalog.modules).toHaveLength(27);
     const endpoints = catalog.modules.flatMap((m) => m.endpoints);
-    expect(endpoints).toHaveLength(300);
-    expect(new Set(endpoints.map((e) => e.id)).size).toBe(300);
+    expect(endpoints).toHaveLength(302);
+    expect(new Set(endpoints.map((e) => e.id)).size).toBe(302);
     for (const id of ['user_login', 'post_content', 'workspace_list', 'social_account_list', 'library_list', 'queue_list']) {
       expect(endpoints.some((e) => e.id === id)).toBe(true);
     }

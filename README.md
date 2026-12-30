@@ -2,7 +2,7 @@
 
 This is an n8n community node for [RecurPost](https://recurpost.com) - the social media scheduling tool that helps you automate and recycle your content.
 
-Version 2 of the node uses **RecurPost API v2**: token login, encrypted ids, real HTTP error codes and every API module (27 resources, 301 operations).
+Version 2 of the node uses **RecurPost API v2**: token login, encrypted ids, real HTTP error codes and every API module (27 resources, 303 operations).
 
 ## Features
 
