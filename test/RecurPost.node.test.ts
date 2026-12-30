@@ -143,7 +143,7 @@ describe('node description: every resource and operation comes from the catalog'
       (p) => p.name === 'additionalFields' && p.displayOptions?.show?.operation?.[0] === 'schedule',
     )!;
     const names = (extra.options as INodeProperties[]).map((o) => o.name);
-    expect(names).toEqual(expect.arrayContaining(['alt_text', 'twitter_thread', 'fb_image_url', 'tk_thumb']));
+    expect(names).toEqual(expect.arrayContaining(['alt_text', 'twitter_thread', 'fb_image_url', 'tk_thumb', 'ln_comments_disabled', 'ln_reshare_disabled']));
     expect(names).not.toContain('message');
     expect(names).not.toContain('image_url');
     expect(names).not.toContain('fb_post_type');
@@ -168,7 +168,7 @@ describe('preserved v1 operations build v2 requests', () => {
         // Left in workflows saved before YouTube was removed: never sent
         youtubeOptions: { ytPrivacyStatus: 'Unlisted', ytVideoMadeForKids: true },
         tiktokOptions: { tkAllowComments: false, tkPromoteOwnBrand: true },
-        additionalFields: { alt_text: 'One, Two', tw_made_with_ai: 1 },
+        additionalFields: { alt_text: 'One, Two', tw_made_with_ai: 1, ln_comments_disabled: 1, ln_reshare_disabled: 1 },
       },
       [['/api/post_content', { status: 200, message: 'One-off added successfully', post_data: { id: 'p1', account_count: 2 } }]],
     );
@@ -197,6 +197,8 @@ describe('preserved v1 operations build v2 requests', () => {
       tk_promote_own_brand: 1,
       alt_text: ['One', 'Two'],
       tw_made_with_ai: 1,
+      ln_comments_disabled: 1,
+      ln_reshare_disabled: 1,
     });
     expect(items.map((i) => i.json)).toEqual([
       { status: 200, message: 'One-off added successfully', post_data: { id: 'p1', account_count: 2 } },
