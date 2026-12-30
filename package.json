@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-recurpost",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "N8N community node for RecurPost - Schedule and automate your social media posts",
   "keywords": [
     "n8n-community-node-package",
