@@ -2,7 +2,7 @@
 
 This is an n8n community node for [RecurPost](https://recurpost.com) - the social media scheduling tool that helps you automate and recycle your content.
 
-Version 2 of the node uses **RecurPost API v2**: token login, encrypted ids, real HTTP error codes and every API module (27 resources, 301 operations).
+Since version 2 the node uses **RecurPost API v2**: token login, encrypted ids, real HTTP error codes and every API module (27 resources, 305 operations).
 
 ## Features
 
@@ -69,7 +69,7 @@ Pick a **Resource** (an API module) and an **Operation** (an endpoint). Required
 | Drafts | 4 | Delete Draft, Draft List, Save Draft, Schedule Draft |
 | History | 4 | Copy History Post to Library, History Data, History List, Unpublish Post |
 | Import | 5 | Fetch Older Posts, Import Accounts, Import Posts, Import To Library, Refresh Import |
-| Inbox | 28 | AI Review Summary, Inbox Accounts, Inbox AI Reply, Inbox Assign, Inbox Bookmark Add, Inbox Bookmark Remove, Inbox Comments, Inbox Conversation, Inbox Delete Comment, Inbox Item, Inbox Item Labels Add, Inbox Item Labels Remove, Inbox Item Labels Set, Inbox Label Create, Inbox Label Delete, Inbox Label List, Inbox Label Update, Inbox Like, Inbox List, Inbox Mark Reviewed, Inbox Mark Unreviewed, Inbox Reply Comment, Inbox Reply Message, Inbox Sync, Inbox Team Members, Inbox Unassign, Inbox Unlike, Save Inbox Item to Library |
+| Inbox | 30 | AI Review Summary, Inbox Accounts, Inbox AI Reply, Inbox Assign, Inbox Bookmark Add, Inbox Bookmark Remove, Inbox Comments, Inbox Conversation, Inbox Delete Comment, Inbox Hide Comment, Inbox Item, Inbox Item Labels Add, Inbox Item Labels Remove, Inbox Item Labels Set, Inbox Label Create, Inbox Label Delete, Inbox Label List, Inbox Label Update, Inbox Like, Inbox List, Inbox Mark Reviewed, Inbox Mark Unreviewed, Inbox Reply Comment, Inbox Reply Message, Inbox Sync, Inbox Team Members, Inbox Unassign, Inbox Unhide Comment, Inbox Unlike, Save Inbox Item to Library |
 | Libraries | 22 | Add Content, Content Variation Add, Content Variation Delete, Content Variation List, Content Variation Update, Get Many, Library Content, Library Content Copy, Library Content Delete, Library Content List, Library Content Move, Library Content Order Move, Library Content Order Shuffle, Library Content Search, Library Create, Library Delete, Library Details, Library Duplicate, Library Pause, Library Resume, Library Update, Update Library Content |
 | Library Tools | 22 | Expired Content Delete, Expired Content Expire, Expired Content List, Expired Content Restore, Library Bulk Edit Append, Library Bulk Edit Count, Library Bulk Edit Replace, Library Comments Add, Library Comments List, Library Comments Mark, Library Drafts Delete, Library Drafts Get, Library Drafts List, Library Drafts Publish, Library Drafts Update, Library Pointers List, Library Pointers Reset, Library Pointers Set, Library Share Create, Library Share Get, Library Share Invite, Library Share Reset |
 | Media | 1 | Media List |
@@ -82,7 +82,7 @@ Pick a **Resource** (an API module) and an **Operation** (an endpoint). Required
 | Shared Calendars | 11 | Shared Calendar Clients, Shared Calendar Comments Add, Shared Calendar Comments List, Shared Calendar Comments Mark, Shared Calendar Create, Shared Calendar Delete, Shared Calendar Get, Shared Calendar Invite Client, Shared Calendar Link, Shared Calendar Remove Client, Shared Calendar Update |
 | Social Accounts | 14 | Click Tracking, Facebook Backgrounds, Get Connection URLs, Get History, Get Many, Instagram Audio Search, Instagram Products, Mention Search, Share Connect Link, Social Account Details, Social Account Remove, Social Account Rename, Social Account Status, TikTok Options |
 | Team Roles | 8 | Role Create, Role Delete, Role Duplicate, Role Permissions, Role Rename, Role Set Notification, Role Set Permissions, Roles |
-| Workflow Board | 17 | Workflow Board, Workflow Card, Workflow Card Advance, Workflow Card Comment, Workflow Card Convert, Workflow Card Delete, Workflow Card Move, Workflow Card Reassign, Workflow Card Request Changes, Workflow Client Approve, Workflow Client Comment, Workflow Client Reject, Workflow Idea Create, Workflow Idea Edit, Workflow Post Create, Workflow Post Edit, Workflow Urgent |
+| Workflow Board | 19 | Workflow Board, Workflow Card, Workflow Card Advance, Workflow Card Comment, Workflow Card Comment Delete, Workflow Card Comment Edit, Workflow Card Convert, Workflow Card Delete, Workflow Card Move, Workflow Card Reassign, Workflow Card Request Changes, Workflow Client Approve, Workflow Client Comment, Workflow Client Reject, Workflow Idea Create, Workflow Idea Edit, Workflow Post Create, Workflow Post Edit, Workflow Urgent |
 | Workflow Settings | 6 | Workflow Settings Create, Workflow Settings Get, Workflow Settings Ideas, Workflow Settings Update, Workflow Stage Delete, Workflow Stage Save |
 | Workspaces | 19 | Get Many, Workspace Clone, Workspace Create, Workspace Delete, Workspace Details, Workspace Invite, Workspace Invite Resend, Workspace Libraries Add, Workspace Libraries Remove, Workspace Member Remove, Workspace Member Update, Workspace Members, Workspace Report Emails Add, Workspace Report Emails Delete, Workspace Report Emails List, Workspace Report Emails Update, Workspace Social Accounts Add, Workspace Social Accounts Remove, Workspace Update |
 

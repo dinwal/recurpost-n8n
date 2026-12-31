@@ -50,8 +50,8 @@ describe('node description: every resource and operation comes from the catalog'
       }
     }
     expect(covered).toEqual(endpointIds);
-    // 300 endpoints, plus history_data offered both as Social Account > Get History and in History.
-    expect(operationCount).toBe(301);
+    // 304 endpoints, plus history_data offered both as Social Account > Get History and in History.
+    expect(operationCount).toBe(305);
   });
 
   it('keeps the v1 operations, their values and their default operations', () => {
